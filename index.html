@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Payment Calculator (US) – Monthly Payment, Taxes & Insurance</title>
+<meta name="description" content="Free mortgage payment calculator. Enter home price, down payment, interest rate and term to see your monthly payment including property tax, insurance and HOA, plus a yearly amortization schedule.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How is a monthly mortgage payment calculated?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The principal and interest part uses M = P × r / (1 − (1 + r)^−n), where P is the loan amount, r is the monthly interest rate and n is the number of monthly payments. Property tax, homeowners insurance and HOA fees are then added on top."}},
+    {"@type": "Question", "name": "How much down payment do I need?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Many conventional loans ask for 3% to 20% down. Putting down less than 20% usually means paying private mortgage insurance (PMI), which this calculator does not include."}},
+    {"@type": "Question", "name": "Does this calculator include PMI?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. PMI depends on your credit score and loan type, so ask your lender for an exact figure."}}
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#14181f; --muted:#5b6472; --line:#e3e6eb;
+  --accent:#0b6b4f; --accent-2:#e8f4ef; --c1:#0b6b4f; --c2:#3b82c4; --c3:#e0a526; --c4:#9b6bd1;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f1318; --card:#181d24; --ink:#eef1f5; --muted:#9aa4b2; --line:#2a313b; --accent:#3ecf9b; --accent-2:#14261f; --c1:#3ecf9b; --c2:#6aa9e6; --c3:#f0be45; --c4:#b793e6}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 48px}
+header{padding:28px 0 8px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.field{position:relative}
+input,select{width:100%;padding:11px 12px;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.result{background:var(--accent-2);border-color:transparent;text-align:center}
+.big{font-size:2.4rem;font-weight:700;color:var(--accent);line-height:1.1}
+.small{color:var(--muted);font-size:.9rem}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 10px;background:var(--line)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;text-align:left;font-size:.92rem}
+.legend span.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.legend b{float:right}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);text-align:left}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.stat .v{font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:.8rem}
+.scroll{overflow-x:auto}
+h2{font-size:1.2rem;margin:0 0 8px}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+p{margin:.5em 0}
+footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+.ad{min-height:90px;margin-top:16px;border:1px dashed var(--line);border-radius:10px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Mortgage Payment Calculator</h1>
+  <p class="sub">See your estimated monthly payment including property tax, insurance and HOA.</p>
+</header>
+
+<main>
+<section class="card" aria-label="Calculator inputs">
+  <div class="grid">
+    <div class="field"><label for="price">Home price ($)</label><input id="price" type="number" inputmode="decimal" min="0" value="400000"></div>
+    <div class="field"><label for="down">Down payment ($)</label><input id="down" type="number" inputmode="decimal" min="0" value="80000"></div>
+    <div class="field"><label for="rate">Interest rate (% per year)</label><input id="rate" type="number" inputmode="decimal" step="0.01" min="0" value="6.75"></div>
+    <div class="field"><label for="term">Loan term</label>
+      <select id="term"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></div>
+    <div class="field"><label for="tax">Property tax (% of home price per year)</label><input id="tax" type="number" inputmode="decimal" step="0.01" min="0" value="1.1"></div>
+    <div class="field"><label for="ins">Home insurance ($ per year)</label><input id="ins" type="number" inputmode="decimal" min="0" value="1800"></div>
+    <div class="field"><label for="hoa">HOA fees ($ per month)</label><input id="hoa" type="number" inputmode="decimal" min="0" value="0"></div>
+  </div>
+</section>
+
+<section class="card result" aria-live="polite">
+  <div class="small">Estimated monthly payment</div>
+  <div class="big" id="total">$0</div>
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+  <div class="stats">
+    <div class="stat"><div class="k">Loan amount</div><div class="v" id="loan">$0</div></div>
+    <div class="stat"><div class="k">Down payment</div><div class="v" id="downpct">0%</div></div>
+    <div class="stat"><div class="k">Total interest</div><div class="v" id="totint">$0</div></div>
+    <div class="stat"><div class="k">Total of all loan payments</div><div class="v" id="totpaid">$0</div></div>
+  </div>
+  <p class="small" id="msg" style="margin-top:12px"></p>
+</section>
+
+<div class="ad" id="ad-slot"></div>
+
+<section class="card">
+  <h2>Yearly amortization schedule</h2>
+  <p class="small">Principal and interest only (tax, insurance and HOA are not included here).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr></thead>
+    <tbody id="sched"></tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>How this calculator works</h2>
+  <p>The principal and interest payment is <b>M = P × r ÷ (1 − (1 + r)<sup>−n</sup>)</b>, where P is the loan amount (home price minus down payment), r is the monthly interest rate (annual rate ÷ 12) and n is the number of monthly payments. Property tax, homeowners insurance and HOA fees are added on top to give the total monthly cost.</p>
+  <p>Property tax rates and insurance costs differ a lot by state and county, so replace the defaults with numbers from your own area.</p>
+</section>
+
+<section class="card">
+  <h2>Frequently asked questions</h2>
+  <details><summary>How much down payment do I need?</summary><p>Many conventional loans ask for 3% to 20% down. With less than 20% down you usually pay private mortgage insurance (PMI), which is not included in this calculator.</p></details>
+  <details><summary>Does a shorter loan term save money?</summary><p>A 15-year loan has a higher monthly payment than a 30-year loan but usually a lower interest rate and much less total interest. Try both terms above to compare the "Total interest" figure.</p></details>
+  <details><summary>Does this include PMI?</summary><p>No. PMI depends on your credit score, down payment and loan type. Ask your lender for an exact quote.</p></details>
+  <details><summary>Is my data stored?</summary><p>No. Everything is calculated in your browser. Nothing you type is sent anywhere.</p></details>
+</section>
+</main>
+
+<footer>
+  <p><b>Disclaimer:</b> This calculator gives estimates for information only. It is not financial, tax or legal advice, and it is not a loan offer. Your actual payment depends on your lender, credit profile, location and loan type. Please speak to a licensed mortgage professional before making decisions.</p>
+  <p>&copy; <span id="yr"></span> Your Site Name</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  var num = function(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+  $('yr').textContent = new Date().getFullYear();
+
+  function calc(){
+    var price=num('price'), down=num('down'), rate=num('rate'), years=parseInt($('term').value,10);
+    var taxPct=num('tax'), ins=num('ins'), hoa=num('hoa');
+    var msg=$('msg'); msg.textContent='';
+    if(down>price){ down=price; msg.textContent='Down payment is more than the home price, so we used the full price as the down payment.'; }
+    var loan=Math.max(price-down,0), n=years*12, r=rate/100/12, pi;
+    if(loan===0){pi=0}
+    else if(r===0){pi=loan/n}
+    else{pi=loan*r/(1-Math.pow(1+r,-n))}
+    var tax=price*taxPct/100/12, insM=ins/12;
+    var total=pi+tax+insM+hoa;
+
+    $('total').textContent=usd.format(total);
+    $('loan').textContent=usd.format(loan);
+    $('downpct').textContent=(price>0?(down/price*100).toFixed(1):'0')+'% ('+usd.format(down)+')';
+    var totPaid=pi*n, totInt=Math.max(totPaid-loan,0);
+    $('totint').textContent=usd.format(totInt);
+    $('totpaid').textContent=usd.format(totPaid);
+
+    var parts=[['Principal & interest',pi,'var(--c1)'],['Property tax',tax,'var(--c2)'],['Home insurance',insM,'var(--c3)'],['HOA',hoa,'var(--c4)']];
+    var bar=$('bar'), leg=$('legend'); bar.innerHTML=''; leg.innerHTML='';
+    parts.forEach(function(p){
+      if(total>0&&p[1]>0){var d=document.createElement('div');d.style.width=(p[1]/total*100)+'%';d.style.background=p[2];bar.appendChild(d)}
+      var row=document.createElement('div');
+      row.innerHTML='<span class="dot" style="background:'+p[2]+'"></span>'+p[0]+'<b>'+usd.format(p[1])+'</b>';
+      leg.appendChild(row);
+    });
+
+    var tb=$('sched'); tb.innerHTML='';
+    var bal=loan, y, m, prinY, intY, interest, princ;
+    for(y=1;y<=years;y++){
+      prinY=0;intY=0;
+      for(m=0;m<12&&bal>0.005;m++){
+        interest=bal*r;
+        princ=Math.min(pi-interest,bal);
+        if(r===0&&loan>0){princ=Math.min(pi,bal)}
+        bal-=princ; prinY+=princ; intY+=interest;
+      }
+      if(bal<1)bal=0;
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+y+'</td><td>'+usd.format(prinY)+'</td><td>'+usd.format(intY)+'</td><td>'+usd.format(bal)+'</td>';
+      tb.appendChild(tr);
+    }
+  }
+  ['price','down','rate','term','tax','ins','hoa'].forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body>
+</html>
