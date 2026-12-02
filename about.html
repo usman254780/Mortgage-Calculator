@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Usman – Free Online Calculators</title>
+<meta name="description" content="Meet Usman, the person behind these free online calculators. Simple tools that give clear answers with no sign-up.">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{ if(localStorage.getItem('cc')==='yes'){ gtag('consent','update',{analytics_storage:'granted'}); } }catch(e){}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V9LZ1HQ25H"></script>
+<script>gtag('js', new Date());gtag('config','G-V9LZ1HQ25H');</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14181f;--muted:#5b6472;--line:#e3e6eb;--accent:#0b6b4f;--sun1:#f7a23b;--sun2:#f06a3a}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1318;--card:#181d24;--ink:#eef1f5;--muted:#9aa4b2;--line:#2a313b;--accent:#3ecf9b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(160deg,var(--sun1),var(--sun2) 60%,#0b6b4f 130%);padding:36px 16px 70px;text-align:center;color:#fff}
+.hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hero h1{margin:14px 0 4px;font-size:1.9rem;line-height:1.2}
+.hero p{margin:0;opacity:.95}
+.wrap{max-width:720px;margin:-44px auto 0;padding:0 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+h2{font-size:1.15rem;margin:0 0 6px}
+p{margin:.5em 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.88rem}
+.btn{display:inline-block;margin:6px 8px 0 0;padding:11px 16px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+footer{color:var(--muted);font-size:.85rem;margin-top:22px}
+a{color:var(--accent)}
+#cc{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:none;z-index:10;font-size:.9rem}
+#cc p{margin:0 0 10px}
+#cc button{padding:9px 14px;font-size:.9rem;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-right:8px}
+#cc button.yes{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="usman.jpg" alt="Photo of Usman" width="150" height="150">
+  <h1>Hi, I'm Usman</h1>
+  <p>I build simple, free tools that give clear answers.</p>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>About me</h2>
+    <p>I'm from Pakistan and I like turning confusing everyday maths into tools anyone can use. I build everything myself, even the code, and I work from my phone.</p>
+    <p>I also made a slab and concrete calculation app in Roman Urdu for construction work, so I know how useful a good calculator is when numbers matter.</p>
+  </section>
+
+  <section class="card">
+    <h2>What this site is</h2>
+    <p>A growing collection of free online calculators. No sign-up, no clutter, and the numbers you type stay in your browser. I'm starting with a US mortgage payment calculator and adding more regularly.</p>
+    <div class="chips"><span class="chip">Free</span><span class="chip">No sign-up</span><span class="chip">Mobile friendly</span><span class="chip">More coming</span></div>
+    <p><a class="btn" href="index.html">Try the mortgage calculator</a><a class="btn alt" href="https://github.com/usman254780" rel="noopener">My GitHub</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Good to know</h2>
+    <p>The calculators give estimates for information only. They are not financial, tax or legal advice. Please talk to a licensed professional before making important decisions.</p>
+  </section>
+
+  <footer><p>&copy; <span id="yr"></span> Usman</p></footer>
+</main>
+
+<div id="cc" role="dialog" aria-label="Cookie choice">
+  <p>We use Google Analytics cookies to count visits and improve this site. Accept analytics cookies?</p>
+  <button class="yes" id="cc-yes" type="button">Accept</button><button id="cc-no" type="button">Decline</button>
+</div>
+<script>
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var box=document.getElementById('cc'), saved=null;
+  try{saved=localStorage.getItem('cc')}catch(e){}
+  if(!saved){box.style.display='block'}
+  function choose(v){
+    try{localStorage.setItem('cc',v)}catch(e){}
+    if(v==='yes'){gtag('consent','update',{analytics_storage:'granted'})}
+    box.style.display='none';
+  }
+  document.getElementById('cc-yes').onclick=function(){choose('yes')};
+  document.getElementById('cc-no').onclick=function(){choose('no')};
+})();
+</script>
+</body>
+</html>
